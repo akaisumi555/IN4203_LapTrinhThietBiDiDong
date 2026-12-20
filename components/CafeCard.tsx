@@ -1,18 +1,20 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
+import { colors, radius, space } from '../theme';
 import type { Cafe } from '../types';
 
 interface CafeCardProps {
   cafe: Cafe;
   liked: boolean;
   onToggleLike: () => void;
+  onPress: () => void;
   style?: StyleProp<ViewStyle>;
 }
 
-// Row layout: avatar | info (grows) | heart
-export default function CafeCard({ cafe, liked, onToggleLike, style }: CafeCardProps) {
+// Now the whole card is pressable (opens the detail screen)
+export default function CafeCard({ cafe, liked, onToggleLike, onPress, style }: CafeCardProps) {
   return (
-    <View style={[styles.card, style]}>
+    <Pressable onPress={onPress} style={[styles.card, style]}>
       <View style={styles.avatar}>
         <Text style={styles.avatarText}>{cafe.name[0]}</Text>
       </View>
@@ -28,7 +30,7 @@ export default function CafeCard({ cafe, liked, onToggleLike, style }: CafeCardP
       <Pressable onPress={onToggleLike} hitSlop={12}>
         <Text style={[styles.heart, !liked && styles.heartOff]}>{liked ? '♥' : '♡'}</Text>
       </Pressable>
-    </View>
+    </Pressable>
   );
 }
 
@@ -36,13 +38,32 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
-    marginBottom: 12,
-    borderRadius: 16,
-    backgroundColor: '#fff',
+    gap: space.md,
+    padding: space.md,
+    borderRadius: radius.card,
+    backgroundColor: colors.card,
   },
-  name: { fontSize: 18, fontWeight: '600' },
-  address: { marginTop: 2, color: '#6e6e73' },
-  rating: { marginTop: 6, color: '#b45309' },
-  heart: { fontSize: 28, color: '#ff375f' },
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.brand,
+  },
+  avatarText: { color: '#fff', fontSize: 24, fontWeight: '700' },
+  info: { flex: 1, gap: 2 },
+  name: { fontSize: 18, fontWeight: '600', color: colors.ink },
+  address: { color: colors.mute },
+  badge: {
+    alignSelf: 'flex-start',
+    marginTop: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
+    backgroundColor: '#fff4e0',
+  },
+  badgeText: { color: colors.star, fontWeight: '600', fontSize: 13 },
+  heart: { fontSize: 28, color: colors.accent },
+  heartOff: { color: colors.mute },
 });
